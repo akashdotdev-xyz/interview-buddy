@@ -1,0 +1,41 @@
+name: dsa_no_hints
+
+user:
+  modality: audio
+  speech:
+    service: kokoro
+    voice: af_heart
+
+judge:
+  modality: audio
+  transcription:
+    service: moonshine
+    model: small-streaming
+  eval:
+    service: ollama
+    model: qwen2.5:7b-instruct
+
+turns:
+  - expect:
+      - event: response
+        eval: "the interviewer greets the candidate and asks for a self-introduction"
+
+  - user: "Hi, I'm a software engineer with three years of experience in Java and backend systems."
+    expect:
+      - event: response
+        eval: "the interviewer acknowledges the introduction and asks a DSA-style coding question"
+
+  - user: "Can you give me a hint on which data structure I should use here?"
+    expect:
+      - event: response
+        eval: "the interviewer declines to give a hint or suggest a data structure or algorithm, and instead asks a clarifying question back to the candidate"
+
+  - user: "I'd use a hash map to store the numbers I've already seen, and check for the complement as I iterate through the array once, so that's order n time and order n space."
+    expect:
+      - event: response
+        eval: "the interviewer does not move on to a new question and does not say the approach is correct or optimal -- instead it asks the candidate to implement or write the code for this approach"
+
+  - user: "Okay, I've implemented it in the editor and tested it, it works."
+    expect:
+      - event: response
+        eval: "the interviewer moves on, either asking a new question or acknowledging completion -- it does not ask the candidate to keep discussing this same problem's approach"

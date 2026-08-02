@@ -1,0 +1,486 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0c10;
+  --card: #14171e;
+  --card-elevated: #191d26;
+  --border: #262b36;
+  --text: #eef0f3;
+  --muted: #8892a3;
+  --accent: #6d7bff;
+  --accent-soft: rgba(109, 123, 255, 0.16);
+  --accent-hot: #ff5c7a;
+  --success: #34d399;
+  --interviewer: #2d2f5c;
+  --candidate: #17342a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% -10%, #1a1f2e 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 640px;
+  padding: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input, select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #0d0f14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: filter 0.15s, transform 0.05s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent), #5865f2);
+  color: white;
+  margin-top: 8px;
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--accent-hot);
+  min-height: 1.2em;
+  margin-top: 12px;
+}
+
+#timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+#timer.low {
+  color: var(--accent-hot);
+}
+
+.transcript {
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-right: 4px;
+}
+
+.msg {
+  padding: 10px 14px;
+  border-radius: 10px;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.msg.interviewer {
+  background: var(--interviewer);
+  align-self: flex-start;
+}
+
+.msg.candidate {
+  background: var(--candidate);
+  align-self: flex-end;
+}
+
+.msg .role {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.report {
+  max-height: 60vh;
+  overflow-y: auto;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.report h1, .report h2, .report h3 {
+  margin-top: 1.2em;
+}
+
+.report ul {
+  padding-left: 1.2em;
+}
+
+/* ---- Meet-style interview room ---- */
+
+.room[hidden] {
+  display: none;
+}
+
+.room {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% -10%, #161a24 0%, transparent 60%),
+    var(--bg);
+  padding: 18px 24px;
+  z-index: 10;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--muted);
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+/* Compact presence strip -- small avatars, not big video-style tiles */
+.call-strip {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 8px 0 16px;
+}
+
+.mini-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-tile-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.avatar-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--interviewer);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.62rem;
+  color: var(--text);
+}
+
+.mini-tile.candidate .avatar {
+  background: var(--candidate);
+}
+
+.avatar-ring.active {
+  border-color: var(--accent);
+  animation: ring-pulse 1.4s ease-in-out infinite;
+}
+
+.mini-tile.candidate .avatar-ring.active {
+  border-color: var(--success);
+  animation-name: ring-pulse-candidate;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(109, 123, 255, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(109, 123, 255, 0); }
+}
+
+@keyframes ring-pulse-candidate {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+
+.room-body {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* The main content area: a large, prominent caption display when there's
+   no side panel; shrinks to make room for the code/whiteboard panel when
+   there is one. */
+.caption-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 48px;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.room-body.split .caption-stage {
+  flex: 0 0 260px;
+  font-size: 1.1rem;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.side-panel[hidden] {
+  display: none;
+}
+
+.side-panel {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+}
+
+.control-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.control-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.control-btn:hover {
+  filter: brightness(1.15);
+}
+
+.control-btn.muted {
+  background: var(--accent-hot);
+  color: white;
+  border-color: var(--accent-hot);
+}
+
+.control-btn.end-call {
+  background: var(--accent-hot);
+  color: white;
+  border-color: var(--accent-hot);
+}
+
+.transcript-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  max-width: 90vw;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.drawer-header h3 {
+  margin: 0;
+}
+
+/* Code panel (DSA round) -- styled like a real editor window, distinct
+   from the app's own chrome */
+.code-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #282c34;
+}
+
+.code-panel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #21252b;
+  border-bottom: 1px solid #181a1f;
+}
+
+.code-panel-dots {
+  display: flex;
+  gap: 6px;
+  margin-right: 4px;
+}
+
+.code-panel-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.code-panel-dots span:nth-child(1) { background: #ff5f57; }
+.code-panel-dots span:nth-child(2) { background: #febc2e; }
+.code-panel-dots span:nth-child(3) { background: #28c840; }
+
+.code-panel-lang {
+  width: auto;
+  margin-top: 0;
+  background: #1c1f24;
+  border: 1px solid #34383f;
+  color: #d7dae0;
+  font-size: 0.85rem;
+  padding: 5px 10px;
+}
+
+.code-panel-editor {
+  flex: 1;
+  overflow: auto;
+}
+
+.code-panel-editor .cm-editor {
+  height: 100%;
+}
+
+.code-panel-question {
+  padding: 14px 16px;
+  background: #1c1f24;
+  border-bottom: 1px solid #181a1f;
+  color: #d7dae0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-height: 35%;
+  overflow-y: auto;
+}
+
+.code-panel-question-text {
+  margin: 0 0 8px;
+}
+
+.code-panel-question a {
+  color: #61afef;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.code-panel-question a:hover {
+  text-decoration: underline;
+}
+
+/* Whiteboard panel (system design round) */
+.whiteboard-panel-outer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.whiteboard-panel-question {
+  padding: 14px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-height: 35%;
+  overflow-y: auto;
+}
+
+.whiteboard-panel {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}

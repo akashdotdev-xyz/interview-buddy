@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interview Buddy</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+<main class="wrap">
+
+  <section id="setup-screen" class="card">
+    <h1>Interview Buddy</h1>
+    <p class="subtitle">A local, offline mock interview -- 45 minutes, spoken.</p>
+
+    <label>Company
+      <input id="company" type="text" placeholder="e.g. Amazon" autocomplete="off" />
+    </label>
+
+    <label>Round type
+      <select id="round-type"></select>
+    </label>
+
+    <label>Duration (minutes)
+      <input id="duration" type="number" min="5" max="90" value="45" />
+    </label>
+
+    <button id="start-btn" class="primary">Start Interview</button>
+    <p id="setup-error" class="error"></p>
+  </section>
+
+  <section id="interview-screen" class="room" hidden>
+    <div class="room-header">
+      <span id="round-label"></span>
+      <span id="timer">45:00</span>
+    </div>
+
+    <div class="call-strip">
+      <div class="mini-tile interviewer">
+        <div class="avatar-ring" id="interviewer-ring"><div class="avatar">AI</div></div>
+        <span class="mini-tile-label">Interviewer</span>
+      </div>
+      <div class="mini-tile candidate">
+        <div class="avatar-ring" id="candidate-ring"><div class="avatar">You</div></div>
+        <span class="mini-tile-label">You</span>
+      </div>
+    </div>
+
+    <div class="room-body" id="room-body">
+      <div class="caption-stage" id="stage">
+        <span id="caption-text"></span>
+      </div>
+
+      <div class="side-panel" id="side-panel" hidden></div>
+    </div>
+
+    <div class="control-bar">
+      <button id="mute-btn" class="control-btn">🎤 Mute</button>
+      <button id="transcript-toggle-btn" class="control-btn">Transcript</button>
+      <button id="end-early-btn" class="control-btn end-call">End Interview</button>
+    </div>
+
+    <aside class="transcript-drawer" id="transcript-drawer" hidden>
+      <div class="drawer-header">
+        <h3>Transcript</h3>
+        <button id="close-drawer-btn" class="secondary">Close</button>
+      </div>
+      <div id="transcript" class="transcript"></div>
+    </aside>
+  </section>
+
+  <section id="report-screen" class="card" hidden>
+    <h1>Feedback Report</h1>
+    <div id="report-content" class="report"></div>
+    <button id="restart-btn" class="primary">Start New Interview</button>
+  </section>
+
+</main>
+
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

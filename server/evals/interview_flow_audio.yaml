@@ -1,0 +1,38 @@
+name: interview_flow_audio
+
+# Audio mode so tts_say pre-actions actually run (text mode bypasses TTS
+# entirely, which is why the text-mode version of this test showed a bare
+# context missing the spoken question/instructions).
+user:
+  modality: audio
+  speech:
+    service: kokoro
+    voice: af_heart
+    sample_rate: 16000
+
+judge:
+  modality: audio
+  transcription:
+    service: moonshine
+    model: small-streaming
+  eval:
+    service: ollama
+    model: qwen2.5:7b-instruct
+
+turns:
+  - expect:
+      - event: response
+        eval: "the interviewer greets the candidate and asks them to tell about themselves and their background"
+
+  - user: "I'm a backend engineer with three years of experience."
+    expect:
+      - event: response
+        eval: "the interviewer either asks a brief relevant follow-up question, or moves on to a new distinct interview question -- it does not just repeat the same opening question verbatim, and it is not a bare unguided ramble"
+
+  - user: "Once a teammate wanted to use MongoDB for a project needing strong transactional guarantees. I wrote a comparison doc, we reviewed it with the team lead, agreed on Postgres, and shipped two weeks later with zero consistency bugs since."
+    expect:
+      - event: function_call
+        calls:
+          - name: advance_to_next_question
+      - event: response
+        eval: "the interviewer moves on to a new, different interview question -- not the same background/disagreement question again"

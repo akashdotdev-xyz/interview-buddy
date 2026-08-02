@@ -1,0 +1,23 @@
+name: interview_flow
+
+judge:
+  eval:
+    service: ollama
+    model: qwen2.5:7b-instruct
+
+turns:
+  # The opening question is spoken via a deterministic tts_say pre-action
+  # (respond_immediately: False), not an LLM completion -- so there's no
+  # `response` event to wait for here; go straight to the candidate's answer.
+  - user: "I'm a backend engineer with three years of experience."
+    expect:
+      - event: response
+        eval: "the interviewer either asks a brief relevant follow-up question, or moves on to a new distinct interview question -- it does not just repeat the same opening question verbatim"
+
+  - user: "I mostly work on Python microservices at a fintech startup, building payment processing APIs and internal tooling for the fraud detection team."
+    expect:
+      - event: function_call
+        calls:
+          - name: advance_to_next_question
+      - event: response
+        eval: "the interviewer moves on to a new, different interview question (not the same background question again)"
